@@ -25,7 +25,7 @@
 | 1 | **根即包**：源码与包以项目根为基准，**不建 `src/` 与 `include/`** | [§3.1](CONTRIBUTING.md#31-根即包) |
 | 2 | 包路径三方同形：Go `github.com/quant1x/simd`（`package simd`）、Rust `simd::`（`[lib] path = "simd.rs"`）、Python `simd`（`package-dir` 把仓库根映射为包） | [§3.1](CONTRIBUTING.md#31-根即包) |
 | 3 | **语义以 xsimd 14.3.0 为锚点**：改语义要同批改实现、用例与 `testdata/` 参考值 | [§1](CONTRIBUTING.md#1-项目定位与核心概念) |
-| 4 | **工单正文落 `docs/issues/`**：一条工单一个 `<工单号>-<slug>.md`，与 Codeberg Issue 同源；落地后补「## 落地」并关单 | [§8.1](CONTRIBUTING.md#81-先建单工单正文落-docsissues) |
+| 4 | **工单正文落 `docs/issues/`**：一条工单一个 `<工单号>-<slug>.md`，与 Codeberg Issue 同源（模板 `.gitea/ISSUE_TEMPLATE/proposal.md`，四段缺一段即未定义完成）；标题与标签按 [docs/git/issue.md](docs/git/issue.md)；落地后补「## 落地」并关单 | [§8.1](CONTRIBUTING.md#81-先建单工单正文落-docsissues) |
 | 5 | **测试脚本、实验性代码、产出物全落 `temp/`**，层级复刻源码；`temp/` 已被 git 忽略，不入库、不进提交、文档不引用 | [§3.5](CONTRIBUTING.md#35-temp仓库的垃圾站) |
 | 6 | 跟着代码走的**正式用例仍在原位**（`*_test.go` 必须在包目录、Rust 内联、`*_test.zig`、`*_test.cpp`、`*_test.py`） | [§7.1](CONTRIBUTING.md#71-入库用例跟代码走) |
 | 7 | Python 用例包化跑：`python -m simd.<模块>_test`（开发期先 `pip install -e .`），不要 `pytest <目录>` | [§5.5](CONTRIBUTING.md#55-python-包形态与导入) |
@@ -35,6 +35,7 @@
 | 11 | 调试开关一律 `debug_` 前缀（如 `debug_no_avx2=1 go test .`） | [§5.3](CONTRIBUTING.md#53-调试开关) |
 | 12 | 提交信息主题 `<type>[<language>]:<中文摘要>`，正文首条写工单号；Windows 下写 `.git/commit-msg.tmp` 再 `git commit -F` | [§10](CONTRIBUTING.md#10-git-提交规范) |
 | 13 | **不擅自 `git commit` / `push` / `rebase`**；拉取远端用 `git pull --rebase` | [§10.3](CONTRIBUTING.md#103-禁止事项) |
+| 14 | 模块 / 单元 `.md` 从 **`docs/MODULE-TEMPLATE.md`** 复制改名（标题 + 五节，缺节视为未完成），不在模板之外另起结构 | [§6.3](CONTRIBUTING.md#63-模块-md-的五节结构) |
 
 ## 3. 常用命令
 

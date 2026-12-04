@@ -51,10 +51,12 @@ docs/issues/42-avx2-reference-regen.md
 # 先把正文写到本目录, 再用同一个文件建单
 labs-git-issue create --title "特性[simd]:<一句话>" \
     --body-file docs/issues/<工单号>-<slug>.md --label type/feature
-labs-git-issue comment --index <工单号> --body-file temp/issue-comment-<工单号>.md
+labs-git-issue comment --index <工单号> --body "已随 <sha> 落地：<验证结论>"
 labs-git-issue edit --index <工单号> --state closed --label status/done
 ```
 
 - 工单号在**建单之后**才知道，所以先用占位名写正文，拿到 id 后同批改名（引用处一并更新）。
-- 评论稿这类一次性文本落 `temp/`（不入库），本目录只留工单正文与落地结论。
+- 长评论稿这类一次性文本先落 `temp/`（不入库），再用 `--body-file` 交给命令；本目录只留工单正文与落地结论。
 - 收尾即关单：验证通过并经确认后，同一轮内把「## 落地」写进文件、发评论并关单。
+- 网页建单时模板由 [.gitea/ISSUE_TEMPLATE/proposal.md](../../.gitea/ISSUE_TEMPLATE/proposal.md) 自动带入，
+  内容与上面的结构一致（本目录的副本另加「## 落地」段）。

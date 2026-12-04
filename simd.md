@@ -98,7 +98,7 @@ Go 与 Rust 的公开入口在运行期按 `avx2` + `fma` 选核；Zig 仍由编
   arm64 的 Go 编译器会把 `a + b*c` 融合成 FMA，标量算式里凡是「乘积再加减」都写成显式
   `math.FMA(x, y, 0)`，否则与 xsimd 的两步舍入差 1 ulp。
 
-| 功能 | python（spec） | rust | c++ | go | zig | 状态 |
+| 功能 | python | rust | c++ | go | zig | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 类型构造与广播 | — | `splat` / `broadcast` | `batch` / `broadcast` | — | `Batch` / `BoolOf` / `splat` / `broadcast` | 已落地 |
 | 对齐 / 非对齐读写 | — | `load` / `store`（等长数组） | `load` / `store` | — | `load` / `loadAligned` / `store` / `storeAligned` | 已落地 |
@@ -214,8 +214,8 @@ Zig / Go / Rust 运行时不依赖三方库，只用标准库。
 | Rust | `simd.rs`（内联 `#[cfg(test)]`） | 54 | `cargo test` |
 | C++ | `simd_xsimd_test.cpp` | 12 | `ctest --test-dir build/release-dynamic -C Release -R simd` |
 | C++ | `simd_xsimd_ref.cpp` | 0（参考值生成器，不是用例） | 见 §4.6 |
-| Go | `simd_test.go` + `simd_math_test.go` + `simd_dispatch_test.go` | 40 | `go test ./`（运行期选核）；`debug_no_avx2=1 go test ./` 让整套用例走 Go 兜底 |
-| Go（arm64） | 同一批用例 | 39 | `GOOS=linux GOARCH=arm64 go test -c -o /tmp/simd.test ./`，再在 arm64 或 `qemu-aarch64-static` 下执行 `simd.test`（需在仓库根跑，用例按相对路径读 `testdata/`） |
+| Go | `simd_test.go` + `simd_math_test.go` + `simd_dispatch_test.go` | 40 | `go test .`（运行期选核）；`debug_no_avx2=1 go test .` 让整套用例走 Go 兜底 |
+| Go（arm64） | 同一批用例 | 39 | `GOOS=linux GOARCH=arm64 go test -c -o /tmp/simd.test .`，再在 arm64 或 `qemu-aarch64-static` 下执行 `simd.test`（需在仓库根跑，用例按相对路径读 `testdata/`） |
 | Zig | `simd_test.zig` | 17 | `zig test simd_test.zig` |
 | Zig（双对象） | `simd_avx2_test.zig` | 1 | `zig build test`（用例链接按 AVX2 编译的目标文件；本机不支持 AVX2 时跳过） |
 
@@ -227,10 +227,10 @@ Zig / Go / Rust 运行时不依赖三方库，只用标准库。
 
 | 语言 | 工具 | 门槛 | 运行命令 |
 | --- | --- | --- | --- |
-| Python | `ruff` ＋ `pyright` | `python -m ruff check probe*.py` ＋ `python -m pyright probe*.py` | 只查探测器工具，语义不参与 |
+| Python | — | 未参与 | 探测工具不设覆盖率门槛（语义不参与） |
 | Rust | — | 未设门槛 | `cargo test` |
 | C++ | — | — | 未参与 |
-| Go | `go test -cover` | 未设门槛 | `go test ./ -cover`（约 76.6%，汇编核执行）；`debug_no_avx2=1 go test ./ -cover`（约 85.8%，Go 兜底执行）；两种口径合起来才覆盖两条路径 |
+| Go | `go test -cover` | 未设门槛 | `go test . -cover`（约 76.6%，汇编核执行）；`debug_no_avx2=1 go test . -cover`（约 85.8%，Go 兜底执行）；两种口径合起来才覆盖两条路径 |
 | Zig | 待定 | 未设门槛 | 本仓未接入 |
 
 ### 4.3 重复度
@@ -242,18 +242,18 @@ Zig / Go / Rust 运行时不依赖三方库，只用标准库。
 
 | 语言 | 工具 | 运行命令 | 备注 |
 | --- | --- | --- | --- |
-| Python | `ruff` ＋ `pyright` | `python -m ruff check ` ＋ `python -m pyright ` | 含能力表、探测器与 `dispatch_gen.py`；语义不参与 |
-| Rust | `cargo fmt --check` ＋ `cargo clippy` | `cargo fmt --check` ＋ `cargo clippy --all-targets -- -D warnings`；`RUSTFLAGS="-C target-feature=+avx2,+fma"` 的整包构建也须通过 | |
+| Python | `ruff` ＋ `pyright` | `python -m ruff check .` ＋ `python -m pyright .` | 含能力表、探测器与 `dispatch_gen.py`；语义不参与 |
+| Rust | `cargo fmt --check` ＋ `cargo clippy` | `cargo fmt --check` ＋ `cargo clippy --all-targets -- -D warnings` | `RUSTFLAGS="-C target-feature=+avx2,+fma"` 的整包构建也须通过 |
 | C++ | clang-format | `clang-format --dry-run -Werror simd_xsimd.h simd_xsimd_test.cpp` | 薄封装与用例已按 `.clang-format` 重排；`simd_xsimd_ref.cpp` 仍未重排，单独检查会报差异 |
-| Go | `gofmt -l` ＋ `go vet` | `gofmt -l ` ＋ `go vet ./`；arm64 再加 `GOARCH=arm64 go vet ./` | |
-| Zig | `zig fmt --check` | `zig fmt --check  build.zig` | |
+| Go | `gofmt -l` ＋ `go vet` | `gofmt -l .` ＋ `go vet ./...` | arm64 再加 `GOARCH=arm64 go vet ./...` |
+| Zig | `zig fmt --check` | `zig fmt --check .` | |
 
 ### 4.5 基准测试
 
 | 语言 | 基准路径 | 指标 | 基线（含环境与 commit） | 运行命令 |
 | --- | --- | --- | --- | --- |
 | Zig | 留在 foundations 的 `labs/bench/simd/simd_bench.zig`（未随本仓迁入） | `ns / 元素`：add / mul / fma / min / rsqrtApprox / swizzle / reduce / exp | i7-12700T / Windows 11，Zig 0.17.1 `-O ReleaseFast`；结论见 foundations 的 `labs/bench/simd/README.md` | —（基准脚本留在 foundations） |
-| Go | `simd_bench_test.go` | `ns/op` 与 `MB/s`：add / mul / fma / sqrt / reduce / cmp / select / clip / swizzle / 点积 / exp / log / exp2 / log2 / log10 / hypot / pow / sin，均与同规模的标量循环对照 | i7-12700T / Windows 11，Go 1.27.3，1024 元素（L1 常驻） | `go test ./ -bench . -benchtime 400ms -count 3` |
+| Go | `simd_bench_test.go` | `ns/op` 与 `MB/s`：add / mul / fma / sqrt / reduce / cmp / select / clip / swizzle / 点积 / exp / log / exp2 / log2 / log10 / hypot / pow / sin，均与同规模的标量循环对照 | i7-12700T / Windows 11，Go 1.27.3，1024 元素（L1 常驻） | `go test . -bench . -benchtime 400ms -count 3` |
 
 结论：相对标量循环，SIMD 在算术上约 2×、归约约 4.6×、`exp` 约 7×、整段归一化
 `series_zscore` 约 3.1×、`exp_log` 约 3.6×，`rolling_vol(window=20)` 约 1.4×；
@@ -274,9 +274,9 @@ reduce 仍是 7× 左右（1.2 µs 对 9.0 µs）。
 | 场景 | 测试位置 | 断言内容 | 运行命令 |
 | --- | --- | --- | --- |
 | Zig 与 xsimd 对同一批输入求值 | `simd_test.zig` | 5154 行原始位模式逐位一致（洗牌组为模块自定义语义，另有用例）；两侧同为 NaN 时视为相等 | `zig test simd_test.zig` |
-| Go 的 `SinF32` / `CosF32` 与 xsimd 对同一批输入求值 | `simd_math_test.go` | `testdata/simd_xsimd_avx2.txt` 的 `sin` / `cos`（f32 8 行、f64 16 行）、`tan`、`sincos_sin` / `sincos_cos` 逐位一致（同一 SplitMix64 语料） | `go test ./ -run 'TestTrig|TestTanSincos'` |
+| Go 的 `SinF32` / `CosF32` 与 xsimd 对同一批输入求值 | `simd_math_test.go` | `testdata/simd_xsimd_avx2.txt` 的 `sin` / `cos`（f32 8 行、f64 16 行）、`tan`、`sincos_sin` / `sincos_cos` 逐位一致（同一 SplitMix64 语料） | `go test . -run 'TestTrig|TestTanSincos'` |
 | Rust 与 xsimd 对同一批输入求值 | `simd.rs` 内联用例 | 与生成器同一算法重建 64 个标量语料, 比对 neg / abs / add / sub / mul / div / min / max / fma 家族 / sqrt / hypot / fdim / fmod / remainder / nextafter / clip / incr(_if) / decr(_if) / 取整六则 / 符号四则 / 类型构造与广播 / 读写 / 逻辑归约 / 转换四则 / 转置 / 交错与滑动 / 压缩与展开 / 杂项 API / 位运算五则 / `exp` / `exp2` / `exp10` / `expm1` / `log` / `log2` / `log10` / `log1p` / `frexp` / `ldexp` / `cbrt` / `pow` / `sin` / `cos` / `sincos` / `tan` / 反三角四则 / 双曲六则 / `erf` / `erfc` / `tgamma` / `lgamma` / 四个归约 / i8–u64 全宽度的算术、最值、自增自减、归约、移位/旋转、popcount、饱和加减、平均与高低半乘 / 四个谓词与六个比较谓词、select 的位模式 | `cargo test` |
-| Go 的超越函数、`hypot` / `pow` 与归约与 xsimd 对同一批输入求值 | `simd_math_test.go` | `testdata/simd_go_math.txt` 的 3504 行逐位一致：14 种一元运算 × f32 / f64 各 64（含 `exp10` / `expm1` / `log1p` / `cbrt` / `round`），128 行 hypot、1536 行 pow，以及 48 行 `reduce_min` / `reduce_max`（f32 每 8 lane、f64 每 4 lane 一行） | `go test ./ -run 'Test(Math|Hypot|Pow|ReduceMinMax)Golden'` |
+| Go 的超越函数、`hypot` / `pow` 与归约与 xsimd 对同一批输入求值 | `simd_math_test.go` | `testdata/simd_go_math.txt` 的 3504 行逐位一致：14 种一元运算 × f32 / f64 各 64（含 `exp10` / `expm1` / `log1p` / `cbrt` / `round`），128 行 hypot、1536 行 pow，以及 48 行 `reduce_min` / `reduce_max`（f32 每 8 lane、f64 每 4 lane 一行） | `go test . -run 'Test(Math|Hypot|Pow|ReduceMinMax)Golden'` |
 
 对拍样本：每种类型 64 个标量，前 20–32 个是边界值（±0、次正规、最小正规、±1、半值、
 2^23 / 2^24 / 2^31 / 2^53 / 2^63、最大有限值、±inf、qNaN / sNaN），其余由 SplitMix64

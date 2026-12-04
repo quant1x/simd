@@ -105,7 +105,8 @@ cmake --build --preset release-dynamic --target simd_ref
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)：规范唯一来源（布局、命名、注释、文档、测试、工单、提交）；
 - [AGENTS.md](AGENTS.md)：智能体入口（读什么、不能踩的线、交付前自检）；
-- [docs/](docs/)：资料、计划与工单正文档案（`docs/issues/`）；
+- [docs/](docs/)：资料、计划与工单正文档案——`docs/MODULE-TEMPLATE.md` 是模块 / 单元文档的标准骨架，
+  `docs/issues/` 存工单正文；
 - 临时脚本、实验性代码与一切产出物落 `temp/`，该目录不入库。
 
 ## License
