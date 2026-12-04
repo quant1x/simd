@@ -32,3 +32,11 @@
 - 各语言用例不受影响（本轮只改文档）：`python -m simd.probe_test`、`simd.capability_test`、`go test .`、
   `cargo test`、`zig build test`、`ctest -R simd` 全部通过。
 - 编码自查：UTF-8 无 BOM、LF 行尾。
+
+## 落地
+
+- 提交：27a4539（`docs[multi]:补齐协作规范文档（模块模板 / 工单规范 / 工单档案）`）
+- 验证：`python -m simd.probe_test`、`python -m simd.capability_test` 均为 all checks passed；
+  `go test .` ok；`cargo test` 54 项通过；`zig build test` 通过；`ctest -R simd` 1/1 通过；
+  新增/改动的 md 全部 UTF-8 无 BOM、LF。
+- 建单配套：为建单新建平台标签 `kind/文档`、`status/已完成`（本体 `type/docs`、`status/done`）。
