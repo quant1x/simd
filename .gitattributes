@@ -1,0 +1,45 @@
+# 只覆盖三类：源码 / 项目配置（含本仓自有 YAML）/ Markdown 文档（工作树口径见 .editorconfig，两处同改）。
+# docs/ 下的外部资料，以及 pdf / doc(x) / xlsx / wps / html / png / csv / ipynb / wiki / txt
+# 一律不设属性 —— 它们不是规范化对象，将来新增资料类型也不必回来补规则。
+
+# Windows 批处理：命令解释器要求 GBK + CRLF，唯一交给 git 转换的例外
+*.bat text working-tree-encoding=GBK eol=crlf
+*.cmd text working-tree-encoding=GBK eol=crlf
+
+# 源码
+*.py text eol=lf
+*.rs text eol=lf
+*.go text eol=lf
+*.s text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.zig text eol=lf
+*.zon text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+
+# 对拍参考值: 生成器按 LF 写出, 用例逐字节比对
+/testdata/*.txt text eol=lf
+
+# CMake
+CMakeLists.txt text eol=lf
+*.cmake text eol=lf
+
+# 无扩展名的钩子脚本
+/.githooks/pre-commit text eol=lf
+/.githooks/commit-msg text eol=lf
+
+# 项目配置
+*.toml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+/.editorconfig text eol=lf
+/.gitattributes text eol=lf
+/.gitignore text eol=lf
+/go.mod text eol=lf
+/go.sum text eol=lf
+
+# 文档
+*.md text eol=lf
+/LICENSE text eol=lf

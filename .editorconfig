@@ -1,0 +1,93 @@
+# 只覆盖三类文本：源码 / 项目配置（含本仓自有 YAML）/ Markdown 文档。
+# docs/ 下的外部资料，以及 pdf / doc(x) / xlsx / wps / html / png / csv / ipynb / wiki / txt
+# 不设任何规则；新增这类文件不必回来补，也不要用 [*] 兜底。
+root = true
+
+# ---- 源码 ----
+[*.{py,rs,go,cpp,h,zig,sh,ps1}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Python：PEP 8，4 空格，120 列
+[*.py]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# 用例可能带较长的期望值样本
+[**/*_test.py]
+max_line_length = 160
+
+# Rust：rustfmt 默认 4 空格、100 列
+[*.rs]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Go：gofmt 用制表符
+[*.go]
+indent_style = tab
+
+# C++：MSVC + CMake + Conan，4 空格
+[*.{cpp,h}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# Zig：zig fmt 用 4 空格
+[*.{zig,zon}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# CMake：4 空格
+[{CMakeLists.txt,*.cmake}]
+indent_style = space
+indent_size = 4
+
+# 无扩展名的钩子脚本
+[{.githooks/pre-commit,.githooks/commit-msg}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# ---- 项目配置 ----
+[*.{toml,json}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# YAML：只覆盖本仓自有的源与数据；docs/ 下的外部资料不设规则
+[*.{yml,yaml}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# 无扩展名的项目文件
+[{.editorconfig,.gitattributes,.gitignore,go.mod,CMakeLists.txt,LICENSE}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# ---- 文档 ----
+[*.md]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = false
+
+# ---- Windows 批处理（唯一例外） ----
+[*.{bat,cmd}]
+charset = gbk
+end_of_line = crlf
+trim_trailing_whitespace = false

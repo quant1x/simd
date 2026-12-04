@@ -1,0 +1,38 @@
+# 仓库根即 Rust 包: 不使用 src/, 库根指向 ./simd.rs。
+# 将来新增 crate(过程宏等)时把目录加进 [workspace] 的 members。
+[workspace]
+resolver = "3"
+members = []
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# 最低支持版本(MSRV): 取语言特性门槛, 不高于 rust-toolchain.toml 的 channel。
+rust-version = "1.100"
+license = "MIT"
+authors = ["Quant1X <wangfengxy@sina.cn>"]
+repository = "https://github.com/quant1x/simd"
+
+[package]
+name = "simd"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "定长向量上的 batch 原语, 语义锚点 xsimd 14.3.0"
+# 只在本仓使用: crates.io 上的 `simd` 是另一份包。
+publish = false
+
+# 库根位于 ./simd.rs: 与 Go / Zig / Python 实现同处仓库根, 模块名即包名。
+# `simd_generic.rs` / `simd_amd64.rs` 由 simd.rs 内的 mod 声明引入,
+# 子模块按库根所在目录(仓库根)解析, 无需 #[path] 之外的重定向。
+[lib]
+name = "simd"
+path = "simd.rs"
+
+[dependencies]
+# 只用标准库: 通用实现是纯 Rust, AVX2 核走 core::arch。
+
+[dev-dependencies]
