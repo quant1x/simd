@@ -444,14 +444,17 @@ TODO**，不许用零值 / 空集合 / 静默降级糊过去。
 **每项功能或任务先在 Codeberg（`quant1x/simd`）建一张 Issue**，正文按
 [.gitea/ISSUE_TEMPLATE/proposal.md](.gitea/ISSUE_TEMPLATE/proposal.md) 的四段写：背景 / 需求 /
 不在本次范围 / 验收 —— **缺一段就等于没定义做完**（字段划分、标题模板、标签三维与命令细则见
-[docs/git/issue.md](docs/git/issue.md)）；**同时把同一份正文落到仓库 `docs/issues/` 下**，
-一条工单一个文件（索引与填写说明见 [docs/issues/README.md](docs/issues/README.md)）：
+[docs/git/issue.md](docs/git/issue.md)）；**`docs/issues/` 是工单的本地台账**：本地是源，
+Codeberg 上的 issue 是它的镜像，一条工单一个文件（索引与填写说明见
+[docs/issues/README.md](docs/issues/README.md)）：
 
 - 文件名 `docs/issues/<工单号>-<slug>.md`（串形 slug，见 §6.6），例 `docs/issues/IKGYR9-avx2-dispatch.md`；
 - 内容与 Issue 正文同源：首行是一级标题（`# <工单标题>`），随后是四段；属性（标签 / 指派 / 里程碑 /
   截止）**不进正文**，用命令行参数表达；
-- 落地后在文件末尾追加「## 落地」段：提交号、验证结论（跑过哪些用例）；与 Issue 评论同批；
-- 建单前工单号还不知道：正文先用占位名写在该目录，拿到 id 后同批改名，引用处一并更新。
+- 落地后在文件末尾追加「## 落地」段：提交号、验证结论（跑过哪些用例）；**先写进台账，再用 `comment` 同步**；
+- 建单前工单号还不知道：正文先写成 `docs/issues/draft-<slug>.md`，拿到建单返回值后同批改名为
+  `<工单号>-<slug>.md`，引用处一并更新 —— 编号由托管方在建单时返回，本地不预分配、不猜、不递推；
+- **不从平台导入**：`export` 不是常规步骤（它整份覆盖台账），只在补回从未手改的历史单时用。
 
 建单用本仓工具，不必开网页：
 

@@ -55,7 +55,10 @@ labs-git-issue comment --index <工单号> --body "已随 <sha> 落地：<验证
 labs-git-issue edit --index <工单号> --state closed --label status/done
 ```
 
-- 工单号在**建单之后**才知道，所以先用占位名写正文，拿到 id 后同批改名（引用处一并更新）。
+- 工单号在**建单之后**才知道（托管方返回），所以正文先写成 `draft-<slug>.md`，拿到 id 后同批改名
+  `<工单号>-<slug>.md`（引用处一并更新）；本地不预分配、不猜编号。
+- 本目录是**本地台账**：本地是源、平台是镜像，正文直接改文件、新评论接在「## 落地」之后，再用
+  `edit --body-file` / `comment` 同步；**不从平台导入**（导出会整份覆盖台账，仅用于补回从未手改的历史单）。
 - 长评论稿这类一次性文本先落 `temp/`（不入库），再用 `--body-file` 交给命令；本目录只留工单正文与落地结论。
 - 收尾即关单：验证通过并经确认后，同一轮内把「## 落地」写进文件、发评论并关单。
 - 网页建单时模板由 [.gitea/ISSUE_TEMPLATE/proposal.md](../../.gitea/ISSUE_TEMPLATE/proposal.md) 自动带入，
